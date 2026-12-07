@@ -774,10 +774,10 @@
     }
 
     function classifyLatLng(lat, lng) {
-      if (lat >= -8.24 && lat <= -8.16 && lng >= 114.90 && lng < 114.975) {
+      if (lat >= -8.30 && lat <= -8.15 && lng >= 114.88 && lng < 114.975) {
         return { kecamatan: "Kecamatan Seririt", inArea: true };
       }
-      if (lat >= -8.28 && lat <= -8.16 && lng >= 114.975 && lng <= 115.08) {
+      if (lat >= -8.30 && lat <= -8.15 && lng >= 114.975 && lng <= 115.08) {
         return { kecamatan: "Kecamatan Banjar", inArea: true };
       }
       return { kecamatan: "Di Luar Kecamatan Seririt & Banjar", inArea: false };
@@ -862,10 +862,10 @@
       }
       if (pinLocation.inArea) {
         box.className = "p-3 rounded-xl border border-emerald-300/40 bg-emerald-500/25 text-[11px] space-y-0.5";
-        box.innerHTML = `<div class="font-bold text-emerald-100">✓ Wilayah: ${pinLocation.kecamatan}</div><div>Masuk area utama — tanpa biaya transport tambahan.</div>`;
+        box.innerHTML = `<div class="font-bold text-emerald-100">✓ Wilayah: ${pinLocation.kecamatan} (Masih dalam jangkauan)</div><div>Masuk area utama — tanpa biaya transport tambahan.</div>`;
       } else {
         box.className = "p-3 rounded-xl border border-amber-300/40 bg-amber-500/25 text-[11px] space-y-0.5";
-        box.innerHTML = `<div class="font-bold text-amber-200">⚠ Wilayah: ${pinLocation.kecamatan}</div><div>Di luar Kec. Seririt &amp; Banjar — dikenakan biaya transport tambahan.</div>`;
+        box.innerHTML = `<div class="font-bold text-amber-200">⚠ Wilayah: ${pinLocation.kecamatan} (Di luar jangkauan)</div><div>Di luar Kec. Seririt &amp; Banjar — dikenakan biaya transport tambahan.</div>`;
       }
     }
 
@@ -894,8 +894,8 @@
         cat.isGender && upacara !== "Pitra Yadnya" ? `- Jumlah Orang Ditatah: ${genderCount} orang` : null,
         `- Tanggal & Jam Acara: ${selectedDate}, pukul ${selectedStartTime}–${selectedEndTime} WITA`,
         hasValidZone
-          ? `- Wilayah: ${pinLocation.kecamatan} (${pinLocation.inArea ? "Bebas transport" : "+ Biaya transport tambahan"})`
-          : `- Wilayah: Menyusul / konfirmasi via WhatsApp`,
+          ? `- Wilayah: ${pinLocation.kecamatan} (${pinLocation.inArea ? "Masih dalam jangkauan • Bebas transport" : "Di luar jangkauan • + Biaya transport tambahan"})`
+          : (mapsLink ? `- Wilayah: Sesuai tautan Google Maps` : `- Wilayah: Menyusul / konfirmasi via WhatsApp`),
         mapsLink ? `- Tautan Google Maps: ${mapsLink}` : null,
         alamat ? `- Detail Patokan Alamat: ${alamat}` : null,
         `- Estimasi Tarif: ${formatRupiah(priceInfo.total)}`,
