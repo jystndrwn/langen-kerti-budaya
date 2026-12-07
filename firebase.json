@@ -1,0 +1,15 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "*.drawio",
+      "*.md",
+      "prototipe-sekaa-gamelan.html",
+      "admin-ketua-sanggar.html",
+      "preview-uml-drawio.html"
+    ]
+  }
+}
