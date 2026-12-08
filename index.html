@@ -33,6 +33,25 @@
       outline: none;
       border-color: rgba(251, 191, 36, 0.75);
     }
+    @keyframes panelReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .panel-smooth {
+      animation: panelReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    button, a {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
   </style>
 </head>
 <body class="min-h-screen bg-gradient-to-b from-[#1a140c] via-[#0e0b08] to-[#060504] text-white antialiased flex flex-col">
@@ -62,22 +81,23 @@
             <span>Pemesanan Sekha &amp; Gamelan Bali</span>
           </div>
           <div class="grid grid-cols-5 gap-2 text-center text-[11px] pt-1 border-t border-white/15">
-            <div class="py-2 rounded-xl bg-white/10">
+            <button type="button" onclick="previewHomeInstrument('gong-kebyar', this)" class="home-cat-btn py-2 rounded-xl bg-white/10 hover:bg-white/20 cursor-pointer">
               <div class="font-semibold">Gong</div>
-            </div>
-            <div class="py-2 rounded-xl bg-white/10">
+            </button>
+            <button type="button" onclick="previewHomeInstrument('angklung', this)" class="home-cat-btn py-2 rounded-xl bg-white/10 hover:bg-white/20 cursor-pointer">
               <div class="font-semibold">Angklung</div>
-            </div>
-            <div class="py-2 rounded-xl bg-white/10">
+            </button>
+            <button type="button" onclick="previewHomeInstrument('bleganjur', this)" class="home-cat-btn py-2 rounded-xl bg-white/10 hover:bg-white/20 cursor-pointer">
               <div class="font-semibold">Bleganjur</div>
-            </div>
-            <div class="py-2 rounded-xl bg-white/10">
+            </button>
+            <button type="button" onclick="previewHomeInstrument('gender', this)" class="home-cat-btn py-2 rounded-xl bg-white/10 hover:bg-white/20 cursor-pointer">
               <div class="font-semibold">Gender</div>
-            </div>
-            <div class="py-2 rounded-xl bg-white/10">
+            </button>
+            <button type="button" onclick="previewHomeInstrument('selonding', this)" class="home-cat-btn py-2 rounded-xl bg-white/10 hover:bg-white/20 cursor-pointer">
               <div class="font-semibold">Selonding</div>
-            </div>
+            </button>
           </div>
+          <div id="home-instrument-preview" class="hidden pt-2 border-t border-white/15 space-y-2"></div>
         </div>
 
         <!-- Grid Metrik 2 Kolom (mirip Feels like / Humidity) -->
@@ -148,7 +168,7 @@
             <h2 class="text-lg font-bold">Pilih Kategori Gamelan</h2>
             <p class="text-xs text-white/75">Ketuk satu kategori untuk melihat upacara, tarif, dan cek jadwal.</p>
           </div>
-          <div id="category-buttons" class="divide-y divide-white/15"></div>
+          <div id="category-buttons" class="space-y-3"></div>
         </div>
 
         <!-- Detail 1 Kategori Terpilih -->
@@ -394,6 +414,7 @@
       {
         id: "gong-kebyar",
         nama: "Gong Kebyar",
+        foto: "assets/gong kebyar.jpg",
         penabuh: 18,
         shift: "1 Shift (7 Jam)",
         upacara: ["Dewa Yadnya", "Manusa Yadnya", "Pitra Yadnya"],
@@ -404,6 +425,7 @@
       {
         id: "angklung",
         nama: "Angklung",
+        foto: "assets/angklung.jpg",
         penabuh: 20,
         shift: "1 Shift (7 Jam)",
         upacara: ["Pitra Yadnya"],
@@ -414,6 +436,7 @@
       {
         id: "bleganjur",
         nama: "Bleganjur",
+        foto: "assets/bleganjur.jpg",
         penabuh: 22,
         shift: "1 Shift (7 Jam)",
         upacara: ["Dewa Yadnya", "Manusa Yadnya", "Pitra Yadnya"],
@@ -424,6 +447,7 @@
       {
         id: "gender",
         nama: "Gender",
+        foto: "assets/gender.jpg",
         penabuh: 2,
         shift: "Per Acara",
         isGender: true,
@@ -437,6 +461,7 @@
       {
         id: "selonding",
         nama: "Selonding",
+        foto: "assets/selonding.jpg",
         penabuh: 10,
         shift: "Per Acara",
         upacara: ["Dewa Yadnya", "Manusa Yadnya"],
@@ -482,6 +507,50 @@
       });
     }
 
+    let activeHomeInstrument = null;
+    function previewHomeInstrument(catId, btn) {
+      const box = document.getElementById("home-instrument-preview");
+      document.querySelectorAll(".home-cat-btn").forEach(b => {
+        b.classList.remove("bg-amber-400", "text-slate-950");
+        b.classList.add("bg-white/10");
+      });
+
+      if (activeHomeInstrument === catId) {
+        activeHomeInstrument = null;
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+
+      activeHomeInstrument = catId;
+      btn.classList.remove("bg-white/10");
+      btn.classList.add("bg-amber-400", "text-slate-950");
+
+      const cat = CATEGORIES.find(c => c.id === catId);
+      if (!cat) return;
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div class="relative overflow-hidden rounded-xl border border-amber-400/30">
+          <img src="${cat.foto}" alt="${cat.nama}" class="w-full h-44 object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex items-end justify-between p-3">
+            <div>
+              <div class="text-sm font-bold text-white">${cat.nama}</div>
+              <div class="text-[11px] text-amber-300">Sanggar Seni Langen Kerti Budaya</div>
+            </div>
+            <button type="button" onclick="previewHomeInstrument('${cat.id}', this)" class="text-xs px-2 py-1 rounded-lg bg-black/50 text-white/80 hover:text-white cursor-pointer">✕</button>
+          </div>
+        </div>
+      `;
+      animatePanel(box);
+    }
+
+    function animatePanel(el) {
+      if (!el) return;
+      el.classList.remove("panel-smooth");
+      void el.offsetWidth;
+      el.classList.add("panel-smooth");
+    }
+
     function switchMode(mode, step = 0) {
       const k = document.getElementById("mode-konsumen");
       const j = document.getElementById("mode-jadwal");
@@ -495,10 +564,12 @@
         goToStep(step);
       } else if (mode === "jadwal") {
         j.classList.remove("hidden");
+        animatePanel(j);
         renderPublicSchedules();
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
         a.classList.remove("hidden");
+        animatePanel(a);
         renderOwnerSchedules();
       }
     }
@@ -596,7 +667,9 @@
 
     function goToStep(step) {
       [0, 1, 2, 3].forEach(s => {
-        document.getElementById(`step-${s}`).classList.toggle("hidden", s !== step);
+        const el = document.getElementById(`step-${s}`);
+        el.classList.toggle("hidden", s !== step);
+        if (s === step) animatePanel(el);
       });
       if (step === 2) renderCategoryStep();
       if (step === 3) prepareOrderStep();
@@ -645,13 +718,15 @@
         document.getElementById("category-buttons").innerHTML = CATEGORIES.map(cat => {
           const p = calculatePrice(cat);
           return `
-          <button type="button" onclick="pickCategory('${cat.id}')" class="w-full py-3.5 flex items-center justify-between text-left cursor-pointer hover:bg-white/10 px-2 rounded-xl transition">
-            <div>
-              <div class="font-bold text-sm">${cat.nama}</div>
+          <button type="button" onclick="pickCategory('${cat.id}')" class="group relative w-full overflow-hidden rounded-2xl p-5 min-h-[92px] border border-amber-400/25 hover:border-amber-400/70 flex items-center justify-between text-left cursor-pointer shadow-lg">
+            <img src="${cat.foto}" alt="${cat.nama}" class="absolute inset-0 w-full h-full object-cover opacity-55 transition-transform duration-300 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/40"></div>
+            <div class="relative z-10">
+              <div class="font-bold text-base tracking-wide text-white">${cat.nama}</div>
             </div>
-            <div class="text-right">
-              <div class="text-xs font-bold text-amber-300"><span class="font-normal text-[11px] text-white/75">Start from</span> ${formatRupiah(p.total)}</div>
-              <div class="text-[10px] text-white/70">Pilih →</div>
+            <div class="relative z-10 text-right">
+              <div class="text-xs font-bold text-amber-300"><span class="font-normal text-[11px] text-white/85">Start from</span> ${formatRupiah(p.total)}</div>
+              <div class="text-[11px] text-white/80 mt-0.5">Pilih →</div>
             </div>
           </button>`;
         }).join("");
@@ -730,8 +805,16 @@
       `;
     }
 
-    function pickCategory(id) { selectedCategoryId = id; renderCategoryStep(); }
-    function resetCategory() { selectedCategoryId = null; renderCategoryStep(); }
+    function pickCategory(id) {
+      selectedCategoryId = id;
+      renderCategoryStep();
+      animatePanel(document.getElementById("selected-category-detail"));
+    }
+    function resetCategory() {
+      selectedCategoryId = null;
+      renderCategoryStep();
+      animatePanel(document.getElementById("category-selector-box"));
+    }
     function setUpacara(catId, u) { selectedUpacaraByCat[catId] = u; renderCategoryStep(); }
     function changeGenderCount(delta) { genderCount = Math.max(1, genderCount + delta); renderCategoryStep(); }
     function updateStep2DateTime(d, s, e) { selectedDate = d; selectedStartTime = s; selectedEndTime = e; renderCategoryStep(); }
