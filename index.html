@@ -260,10 +260,10 @@
                 <li>Ketuk <strong>Bagikan (Share)</strong> → <strong>Salin link</strong> (atau salin angka koordinatnya).</li>
                 <li>Kembali ke halaman ini lalu tempel di kolom tautan di bawah.</li>
               </ol>
-              <div class="rounded-lg border border-dashed border-white/25 bg-black/30 p-3 text-center text-white/70">
-                🎬 Slot Video Tutorial (*Screen Recording* HP)<br />
-                <span class="text-[10px] text-white/55">Siap dipasangi file video (mis. <code>tutorial-maps.mp4</code>) setelah direkam.</span>
-              </div>
+              <video id="maps-tutorial-video" controls playsinline preload="metadata" class="w-full max-h-72 rounded-lg border border-white/20 bg-black/60">
+                <source src="assets/tutorial.mp4" type="video/mp4" />
+                Browser Anda tidak mendukung pemutaran video.
+              </video>
             </div>
 
             <input id="gmaps-paste" type="text" oninput="parseGoogleMapsInput()" placeholder="Tempel tautan Share Google Maps / koordinat (opsional)..." class="w-full px-3 py-2.5 rounded-xl glass-input" />
@@ -967,7 +967,12 @@
     }
 
     function toggleMapsTutorial() {
-      document.getElementById("maps-tutorial-box").classList.toggle("hidden");
+      const box = document.getElementById("maps-tutorial-box");
+      box.classList.toggle("hidden");
+      if (box.classList.contains("hidden")) {
+        const vid = document.getElementById("maps-tutorial-video");
+        if (vid) vid.pause();
+      }
     }
 
     function sendToWhatsApp(e) {
