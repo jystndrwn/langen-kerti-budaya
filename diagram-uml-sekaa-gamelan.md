@@ -12,7 +12,7 @@ flowchart LR
     Pemilik(["Pemilik Sanggar / Admin"])
 
     subgraph Sistem["Sistem Pemesanan Sanggar Seni Langen Kerti Budaya"]
-        UC1["UC-01: Memilih Paket, Kategori Gamelan (Start from) & Simulasi Tarif"]
+        UC1["UC-01: Memilih Paket, Kategori Gamelan (Mulai dari) & Simulasi Tarif"]
         UC2["UC-02: Mengecek Ketersediaan Tanggal di Tab Jadwal"]
         UC3["UC-03: Mengirim Pesanan ke WhatsApp Pemilik Sanggar"]
         UC4["UC-04: Login Pengelola (No. Telepon & PIN)"]
@@ -34,7 +34,7 @@ flowchart LR
 | :--- | :--- |
 | **Skenario Normal** | |
 | 1. Mengklik **SANGGAR SENI LANGEN KERTI BUDAYA** dan memilih paket (**Sekha + Gamelan** atau **Sekha Saja**). | |
-| 2. Memilih salah satu kategori gamelan (**Gong Kebyar**, **Angklung**, **Bleganjur**, **Gender**, atau **Selonding**) yang menampilkan tarif awal (*Start from*) dan memilih jenis upacara. | 3. Menampilkan kategori terpilih dan estimasi tarif area Seririt & Banjar (tanpa menampilkan jumlah penabuh/shift). |
+| 2. Memilih salah satu kategori gamelan (**Gong Kebyar**, **Angklung**, **Bleganjur**, **Gender**, atau **Selonding**) yang menampilkan tarif awal (*Mulai dari*) berlatar foto instrumen, lalu memilih jenis upacara. | 3. Menampilkan kategori terpilih dan estimasi tarif area Seririt & Banjar (tanpa menampilkan jumlah penabuh/shift). |
 | **Skenario Alternatif** | |
 | 1. Memilih kategori **Gender** pada upacara **Manusa Yadnya — Metatah** (atau **Metatah + Ngewayang**). | 2. Menampilkan tombol `+` / `-` untuk mengatur jumlah orang yang ditatah. |
 | 3. Mengatur jumlah orang yang ditatah. | 4. Menghitung ulang tarif otomatis (`Rp100.000 × jumlah orang ditatah × 2 penabuh`, ditambah sewa gamelan `Rp500.000` jika Sekha + Gamelan, serta fee dalang `Rp1.000.000` jika Ngewayang). |
@@ -53,10 +53,10 @@ flowchart LR
 | Aksi Aktor (Pemesan) | Reaksi Sistem |
 | :--- | :--- |
 | **Skenario Normal** | |
-| 1. Mengklik **Buka Google Maps**, menyalin tautan *Share* lokasi, lalu menempelkannya ke form beserta nama dan detail patokan alamat. | 2. Mendeteksi wilayah (**Kecamatan Seririt**, **Kecamatan Banjar**, atau **Di Luar Wilayah**). |
-| 3. Mengklik **Kirim Pesanan ke WhatsApp Pemilik Sanggar**. | 4. Menyusun pesan otomatis dan mengarahkan ke WhatsApp `085737276342` untuk kesepakatan pembayaran. |
+| 1. Mengklik **Buka Maps** (atau melihat **Tutorial** video cara salin tautan Maps), lalu menempelkan tautan *Share* lokasi dan patokan alamat *(opsional)*. | 2. Mendeteksi wilayah (**Masih dalam jangkauan** untuk Kec. Seririt/Banjar, atau **Di luar jangkauan**). |
+| 3. Mengklik **Kirim Pesanan ke WhatsApp**. | 4. Menyusun pesan otomatis teks polos sesuai paket (**Sekha Saja** / **Sekha + Gamelan**) dan mengarahkan ke WhatsApp `085737276342`. |
 | **Skenario Alternatif** | |
-| 1. Menempel tautan pendek *Share* (`maps.app.goo.gl`) yang tidak memuat koordinat. | 2. Menampilkan dropdown pilihan wilayah agar pemesan memilih kecamatannya sebelum pesan dikirim ke WhatsApp. |
+| 1. Pemesan melewati pengisian lokasi Google Maps & alamat, atau menempel tautan pendek `maps.app.goo.gl`. | 2. Pesanan tetap dapat dikirim ke WhatsApp tanpa terblokir, dengan keterangan wilayah menyusul atau sesuai tautan Google Maps. |
 
 ---
 
@@ -98,10 +98,10 @@ flowchart TD
 flowchart TD
     Start(["Mulai"]) --> C1["Pemesan klik tombol 'Pesan via WA'"]
     C1 --> C2["Sistem membuka formulir konfirmasi pesanan"]
-    C2 --> C3["Pemesan mengisi nama, kecamatan/wilayah, & alamat lengkap"]
-    C3 --> D1{"Wilayah di luar Seririt & Banjar?"}
-    D1 -->|"Ya"| C4["Sistem menampilkan catatan biaya transport tambahan"]
-    D1 -->|"Tidak"| C5["Sistem menampilkan tarif standar tanpa transport tambahan"]
+    C2 --> C3["Pemesan mengisi nama, tanggal/jam (07:00–14:00), & lokasi Maps/tutorial (opsional)"]
+    C3 --> D1{"Lokasi di luar Seririt & Banjar?"}
+    D1 -->|"Ya"| C4["Sistem menampilkan status 'Di luar jangkauan (+ Transport)'"]
+    D1 -->|"Tidak / Opsional"| C5["Sistem menampilkan status 'Masih dalam jangkauan' / konfirmasi WA"]
     C4 --> C6["Pemesan klik 'Kirim Pesanan ke WhatsApp'"]
     C5 --> C6
     C6 --> C7["Sistem mengarahkan ke WhatsApp pemilik sanggar (085737276342)"]
