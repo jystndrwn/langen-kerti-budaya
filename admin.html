@@ -171,7 +171,7 @@
           <h3 class="text-xs font-bold uppercase tracking-wider text-white/80">Jadwal Terisi Saat Ini</h3>
           <span class="text-[10px] text-white/60">Urut tanggal terdekat</span>
         </div>
-        <div id="owner-schedule-list" class="divide-y divide-white/15"></div>
+        <div id="owner-schedule-list" class="space-y-2.5"></div>
       </div>
     </section>
 
@@ -290,6 +290,20 @@
       document.getElementById("admin-login").classList.remove("hidden");
     }
 
+    const PHOTO_BY_CAT = [
+      { key: "gong kebyar", foto: "assets/gong kebyar.jpg" },
+      { key: "angklung", foto: "assets/angklung.jpg" },
+      { key: "bleganjur", foto: "assets/bleganjur.jpg" },
+      { key: "gender", foto: "assets/gender.jpg" },
+      { key: "selonding", foto: "assets/selonding.jpg" }
+    ];
+
+    function getSchedulePhoto(keterangan) {
+      const lower = String(keterangan || "").toLowerCase();
+      const found = PHOTO_BY_CAT.find(p => lower.includes(p.key));
+      return found ? found.foto : null;
+    }
+
     function renderOwnerSchedules() {
       document.getElementById("stat-total").textContent = schedules.length;
       const list = document.getElementById("owner-schedule-list");
@@ -298,17 +312,21 @@
         return;
       }
       const sorted = [...schedules].sort((a, b) => a.tanggal.localeCompare(b.tanggal) || a.jamMulai.localeCompare(b.jamMulai));
-      list.innerHTML = sorted.map(s => `
-        <div class="py-3 flex items-center justify-between gap-3 text-xs">
-          <div>
+      list.innerHTML = sorted.map(s => {
+        const foto = getSchedulePhoto(s.keterangan);
+        return `
+        <div class="relative overflow-hidden rounded-2xl p-3.5 border border-white/15 flex items-center justify-between gap-3 text-xs bg-black/35">
+          ${foto ? `<img src="${foto}" alt="${s.keterangan}" class="absolute inset-0 w-full h-full object-cover opacity-45" /><div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/45"></div>` : ""}
+          <div class="relative z-10">
             <div class="font-bold text-amber-300">${s.tanggal} • ${s.jamMulai}–${s.jamSelesai} WITA</div>
-            <div class="text-white/85 mt-0.5">${s.keterangan}</div>
+            <div class="text-white/90 mt-0.5">${s.keterangan}</div>
           </div>
-          <button type="button" onclick="deleteOwnerSchedule('${s.id}')" class="px-2.5 py-1 rounded-lg bg-red-500/25 border border-red-300/40 text-red-100 cursor-pointer shrink-0">
+          <button type="button" onclick="deleteOwnerSchedule('${s.id}')" class="relative z-10 px-2.5 py-1 rounded-lg bg-red-500/35 border border-red-300/40 text-red-100 cursor-pointer shrink-0">
             Hapus
           </button>
         </div>
-      `).join("");
+      `;
+      }).join("");
     }
 
     async function addOwnerSchedule(e) {

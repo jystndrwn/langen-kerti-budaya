@@ -317,7 +317,7 @@
 
       <div class="glass-tile rounded-2xl p-4 space-y-2.5">
         <h3 class="text-xs font-bold uppercase tracking-wider text-white/80">Daftar Jadwal Terisi</h3>
-        <div id="public-schedule-list" class="divide-y divide-white/15"></div>
+        <div id="public-schedule-list" class="space-y-2.5"></div>
       </div>
     </div>
 
@@ -581,6 +581,12 @@
       switchMode("konsumen", 0);
     }
 
+    function getSchedulePhoto(keterangan) {
+      const lower = String(keterangan || "").toLowerCase();
+      const matched = CATEGORIES.find(c => lower.includes(c.nama.toLowerCase()) || lower.includes(c.id.replace("-", " ")));
+      return matched ? matched.foto : null;
+    }
+
     function renderPublicSchedules() {
       document.getElementById("pub-date").value = selectedDate;
       updatePublicScheduleCheck();
@@ -593,13 +599,15 @@
       const sorted = [...schedules].sort((a, b) => a.tanggal.localeCompare(b.tanggal) || a.jamMulai.localeCompare(b.jamMulai));
       list.innerHTML = sorted.map(s => {
         const isSameDate = s.tanggal === selectedDate;
+        const foto = getSchedulePhoto(s.keterangan);
         return `
-        <div class="py-3 flex items-center justify-between gap-3 text-xs ${isSameDate ? "bg-white/5 -mx-2 px-2 rounded-xl" : ""}">
-          <div>
+        <div class="relative overflow-hidden rounded-2xl p-3.5 border ${isSameDate ? "border-amber-400/70" : "border-white/15"} flex items-center justify-between gap-3 text-xs bg-black/35">
+          ${foto ? `<img src="${foto}" alt="${s.keterangan}" class="absolute inset-0 w-full h-full object-cover opacity-45" /><div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/45"></div>` : ""}
+          <div class="relative z-10">
             <div class="font-bold text-amber-300">${s.tanggal} • ${s.jamMulai}–${s.jamSelesai} WITA</div>
-            <div class="text-white/80 mt-0.5">${s.keterangan}</div>
+            <div class="text-white/90 mt-0.5">${s.keterangan}</div>
           </div>
-          <span class="px-2.5 py-1 rounded-lg bg-red-500/25 border border-red-300/35 text-red-100 text-[10px] font-semibold shrink-0">Terisi</span>
+          <span class="relative z-10 px-2.5 py-1 rounded-lg bg-red-500/35 border border-red-300/40 text-red-100 text-[10px] font-semibold shrink-0">Terisi</span>
         </div>
       `;
       }).join("");
@@ -725,7 +733,7 @@
               <div class="font-bold text-base tracking-wide text-white">${cat.nama}</div>
             </div>
             <div class="relative z-10 text-right">
-              <div class="text-xs font-bold text-amber-300"><span class="font-normal text-[11px] text-white/85">Start from</span> ${formatRupiah(p.total)}</div>
+              <div class="text-xs font-bold text-amber-300"><span class="font-normal text-[11px] text-white/85">Mulai dari</span> ${formatRupiah(p.total)}</div>
               <div class="text-[11px] text-white/80 mt-0.5">Pilih →</div>
             </div>
           </button>`;
